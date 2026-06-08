@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useStore } from '../stores/useStore';
 import { esp32 } from '../services/esp32';
-import { Settings, Image as ImageIcon, Video, Box, BarChart3, ArrowLeft, Trash2, Plug, Bluetooth } from 'lucide-react';
+import { Settings, Image as ImageIcon, Video, Box, BarChart3, ArrowLeft, Trash2, Plug, Bluetooth, MonitorPlay, ShieldCheck } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { AppConfig } from '../types';
 
@@ -56,7 +56,7 @@ export default function Admin() {
   }
 
   const tabs = [
-    { id: 'general', icon: Settings, label: 'Général' },
+    { id: 'general', icon: Settings, label: 'Général & Avancé' },
     { id: 'video', icon: Video, label: 'Vidéo' },
     { id: 'esp32', icon: Box, label: 'ESP32 Hardware' },
     { id: 'stats', icon: BarChart3, label: 'Statistiques' },
@@ -149,6 +149,42 @@ export default function Admin() {
                       onChange={e => handleConfigChange('pin', e.target.value)}
                       className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500"
                     />
+                  </div>
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-white/5 space-y-6">
+                  <h4 className="flex items-center gap-2 text-xl font-semibold"><MonitorPlay className="w-5 h-5"/> Mode Visuel (Attract Mode)</h4>
+                  
+                  <div className="flex items-center justify-between pb-4">
+                    <span className="font-medium">Activer l'écran de veille animée</span>
+                    <label className="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" className="sr-only peer" checked={config.attractModeEnabled} onChange={e => handleConfigChange('attractModeEnabled', e.target.checked)} />
+                      <div className="w-14 h-7 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-purple-500"></div>
+                    </label>
+                  </div>
+                  
+                  {config.attractModeEnabled && (
+                    <div className="space-y-2">
+                       <label className="text-sm text-white/50 uppercase tracking-wider font-semibold">Délai avant activation (sec)</label>
+                       <input 
+                         type="number"
+                         value={config.attractModeTimeoutSec}
+                         onChange={e => handleConfigChange('attractModeTimeoutSec', Number(e.target.value))}
+                         className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500"
+                       />
+                    </div>
+                  )}
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-white/5 space-y-6">
+                  <h4 className="flex items-center gap-2 text-xl font-semibold"><ShieldCheck className="w-5 h-5"/> Conformité RGPD</h4>
+                  
+                  <div className="flex items-center justify-between pb-4">
+                    <span className="font-medium">Formulaire de consentement obligatoire</span>
+                    <label className="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" className="sr-only peer" checked={config.requireGdpr} onChange={e => handleConfigChange('requireGdpr', e.target.checked)} />
+                      <div className="w-14 h-7 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-purple-500"></div>
+                    </label>
                   </div>
                 </div>
               </div>

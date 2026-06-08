@@ -5,7 +5,9 @@ export type ViewState =
   | 'capture' 
   | 'processing' 
   | 'result' 
-  | 'admin';
+  | 'admin'
+  | 'attract'
+  | 'gdpr_form';
 
 export interface AppConfig {
   eventName: string;
@@ -20,6 +22,9 @@ export interface AppConfig {
   motorSpeed: number;
   motorDirection: 'CW' | 'CCW';
   motorOffsetMs: number; // to sync start
+  attractModeEnabled: boolean;
+  attractModeTimeoutSec: number;
+  requireGdpr: boolean;
 }
 
 export interface CaptureItem {

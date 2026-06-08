@@ -38,7 +38,9 @@ export default function Home() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => {
-            if (config.defaultCamera === 'ask') {
+            if (config.requireGdpr) {
+              setView('gdpr_form');
+            } else if (config.defaultCamera === 'ask') {
               setView('camera_select');
             } else {
                setView('countdown');

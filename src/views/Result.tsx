@@ -1,7 +1,7 @@
 import { useStore } from '../stores/useStore';
 import QRCode from 'react-qr-code';
 import { motion } from 'motion/react';
-import { Home, Download } from 'lucide-react';
+import { Home, Download, Share2 } from 'lucide-react';
 
 export default function Result() {
   const { setView, currentCaptureId, gallery } = useStore();
@@ -10,6 +10,36 @@ export default function Result() {
   // In a real environment with Supabase, we would generate a public URL.
   // Here, we provide a mock URL or object URL for the QR code to scan.
   const downloadUrl = capture?.publicUrl || capture?.videoBlobUrl || 'https://example.com/download';
+
+  const handleShare = async () => {
+     if (!capture) return;
+     try {
+       if (navigator.share) {
+         // Create a file to share using the blob directly if we have it
+         if (capture.videoBlob) {
+            const file = new File([capture.videoBlob], `360_booth_${capture.timestamp}.webm`, { type: capture.videoBlob.type });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: 'Ma vidéo 360',
+                text: 'Regarde ma vidéo super cool faite avec la plateforme 360!',
+                files: [file]
+              });
+              return;
+            }
+         }
+         
+         // Fallback to URL sharing
+         await navigator.share({
+           title: 'Ma vidéo 360',
+           url: downloadUrl
+         });
+       } else {
+         console.warn("Web Share API is not supported in this browser.");
+       }
+     } catch (err) {
+       console.error("Error sharing:", err);
+     }
+  };
 
   if (!capture) {
     return (
@@ -64,6 +94,15 @@ export default function Result() {
         </div>
 
         <div className="flex flex-col gap-4 w-full">
+          {/* Web Share (Airdrop/Social) */}
+          <button
+            onClick={handleShare}
+            className="flex items-center justify-center gap-3 w-full py-5 rounded-full bg-blue-600 text-white font-bold hover:bg-blue-500 transition-colors"
+          >
+            <Share2 className="w-6 h-6" />
+            Partager (Airdrop, SMS, Email)
+          </button>
+
           {/* For tablet/PC fallback download */}
           <a
             href={capture.videoBlobUrl}
@@ -71,7 +110,7 @@ export default function Result() {
             className="flex items-center justify-center gap-3 w-full py-5 rounded-full bg-white/10 text-white font-bold hover:bg-white/20 transition-colors"
           >
             <Download className="w-6 h-6" />
-            Télécharger sur cet appareil
+            Enregistrer dans l'appareil
           </a>
 
           <button 

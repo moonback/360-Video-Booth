@@ -47,6 +47,9 @@ const DEFAULT_CONFIG: AppConfig = {
   motorSpeed: 120,
   motorDirection: 'CW',
   motorOffsetMs: 250,
+  attractModeEnabled: true,
+  attractModeTimeoutSec: 60,
+  requireGdpr: false,
 };
 
 export const useStore = create<StoreState>((setStore, getStore) => ({
