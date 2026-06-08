@@ -1,0 +1,11 @@
+{
+  "name": "360 Video Booth",
+  "description": "Professional 360 photobooth management app with video capture, ESP32 hardware control (WebSerial/Bluetooth), offline storage, and QR code sharing.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
