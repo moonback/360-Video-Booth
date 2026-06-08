@@ -3,7 +3,7 @@ import { useStore } from '../stores/useStore';
 import { esp32 } from '../services/esp32';
 
 export default function Capture() {
-  const { config, setView, selectedCameraId, setCurrentCaptureId, addCapture } = useStore();
+  const { config, setView, selectedCameraId, setCurrentCaptureId, addCapture, currentSession } = useStore();
   const videoRef = useRef<HTMLVideoElement>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
@@ -63,7 +63,9 @@ export default function Capture() {
             durationSec: config.durationSec,
             videoBlobUrl: url,
             videoBlob: blob,
-            status: 'offline'
+            status: 'offline',
+            email: currentSession.email,
+            agreedGdpr: currentSession.agreedGdpr
           });
           
           setCurrentCaptureId(captureId);
@@ -98,7 +100,7 @@ export default function Capture() {
         stream.getTracks().forEach(t => t.stop());
       }
     };
-  }, [selectedCameraId, config.durationSec, config.quality, config.fps, config.audioEnabled, setView, setCurrentCaptureId, addCapture]);
+  }, [selectedCameraId, config.durationSec, config.quality, config.fps, config.audioEnabled, setView, setCurrentCaptureId, addCapture, currentSession]);
 
   const progress = ((config.durationSec - timeLeft) / config.durationSec) * 100;
 

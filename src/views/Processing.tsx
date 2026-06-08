@@ -3,7 +3,7 @@ import { useStore } from '../stores/useStore';
 import { motion } from 'motion/react';
 
 export default function Processing() {
-  const { setView } = useStore();
+  const { setView, config } = useStore();
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -30,7 +30,7 @@ export default function Processing() {
         className="flex flex-col items-center gap-12 w-full max-w-2xl px-8"
       >
         <h2 className="text-4xl md:text-5xl font-bold text-white text-center">
-          Création de votre vidéo...
+          {config.boomerang ? "Application de l'effet boomerang..." : "Création de votre vidéo..."}
         </h2>
 
         <div className="w-full h-8 bg-white/10 rounded-full overflow-hidden border border-white/5">

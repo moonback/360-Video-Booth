@@ -17,6 +17,8 @@ interface StoreState {
   setSelectedCameraId: (id: string | undefined) => void;
   currentCaptureId?: string;
   setCurrentCaptureId: (id: string | undefined) => void;
+  currentSession: { email?: string; agreedGdpr?: boolean };
+  setCurrentSession: (session: Partial<{ email: string; agreedGdpr: boolean }>) => void;
 
   // Gallery
   gallery: CaptureItem[];
@@ -50,6 +52,9 @@ const DEFAULT_CONFIG: AppConfig = {
   attractModeEnabled: true,
   attractModeTimeoutSec: 60,
   requireGdpr: false,
+  boomerang: false,
+  logoUrl: '',
+  backgroundUrl: '',
 };
 
 export const useStore = create<StoreState>((setStore, getStore) => ({
@@ -74,6 +79,9 @@ export const useStore = create<StoreState>((setStore, getStore) => ({
   
   currentCaptureId: undefined,
   setCurrentCaptureId: (id) => setStore({ currentCaptureId: id }),
+  
+  currentSession: {},
+  setCurrentSession: (session) => setStore({ currentSession: { ...getStore().currentSession, ...session } }),
 
   gallery: [],
   addCapture: async (capture) => {

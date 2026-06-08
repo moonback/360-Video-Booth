@@ -25,6 +25,9 @@ export interface AppConfig {
   attractModeEnabled: boolean;
   attractModeTimeoutSec: number;
   requireGdpr: boolean;
+  boomerang: boolean;
+  logoUrl: string;
+  backgroundUrl: string;
 }
 
 export interface CaptureItem {
@@ -35,6 +38,8 @@ export interface CaptureItem {
   videoBlob?: Blob; // raw data, to be stored in IndexedDB
   status: 'offline' | 'synced' | 'failed';
   publicUrl?: string; // Once uploaded
+  email?: string;
+  agreedGdpr?: boolean;
 }
 
 export interface ESP32Status {

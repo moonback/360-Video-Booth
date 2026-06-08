@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 
 export default function GdprForm() {
-  const { config, setView } = useStore();
+  const { config, setView, setCurrentSession } = useStore();
   const [agreed, setAgreed] = useState(false);
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
@@ -21,6 +21,8 @@ export default function GdprForm() {
        setError('Veuillez entrer une adresse e-mail valide.');
        return;
     }
+
+    setCurrentSession({ email, agreedGdpr: true });
 
     // Usually we would save this to the session/capture item.
     // For now, we proceed to the next step.

@@ -66,6 +66,28 @@ export default function Admin() {
   const totalDuration = gallery.reduce((acc, curr) => acc + curr.durationSec, 0);
   const avgDuration = gallery.length ? Math.round(totalDuration / gallery.length) : 0;
 
+  const exportCSV = () => {
+    let csvContent = "data:text/csv;charset=utf-8,ID,Date,DurationSec,Status,Email,AgreedGDPR\n";
+    gallery.forEach(c => {
+       const row = [
+         c.id,
+         new Date(c.timestamp).toISOString(),
+         c.durationSec,
+         c.status,
+         c.email || '',
+         c.agreedGdpr ? 'Oui' : 'Non'
+       ].join(",");
+       csvContent += row + "\n";
+    });
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `360_export_${new Date().toISOString().split('T')[0]}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="flex h-full w-full bg-[#090909] text-white">
       {/* Sidebar */}
@@ -147,6 +169,29 @@ export default function Admin() {
                       type="text"
                       value={config.pin}
                       onChange={e => handleConfigChange('pin', e.target.value)}
+                      className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-6 pt-4 border-t border-white/5">
+                  <div className="space-y-2">
+                    <label className="text-sm text-white/50 uppercase tracking-wider font-semibold">Image Logo (URL)</label>
+                    <input 
+                      type="url"
+                      placeholder="https://..."
+                      value={config.logoUrl || ''}
+                      onChange={e => handleConfigChange('logoUrl', e.target.value)}
+                      className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm text-white/50 uppercase tracking-wider font-semibold">Image Fond d'écran (URL)</label>
+                    <input 
+                      type="url"
+                      placeholder="https://..."
+                      value={config.backgroundUrl || ''}
+                      onChange={e => handleConfigChange('backgroundUrl', e.target.value)}
                       className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500"
                     />
                   </div>
@@ -252,6 +297,17 @@ export default function Admin() {
                     <div className="w-14 h-7 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-purple-500"></div>
                   </label>
                 </div>
+
+                <div className="pt-4 flex items-center justify-between border-t border-white/5">
+                  <div className="flex flex-col">
+                    <span className="font-medium text-lg">Effet Boomerang (Aller-Retour)</span>
+                    <span className="text-sm text-white/50">Applique un effet ping-pong à la vidéo générée</span>
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" className="sr-only peer" checked={config.boomerang} onChange={e => handleConfigChange('boomerang', e.target.checked)} />
+                    <div className="w-14 h-7 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-purple-500"></div>
+                  </label>
+                </div>
                 
                 <div className="pt-4 flex items-center justify-between border-t border-white/5">
                   <span className="font-medium text-lg">Choix caméra</span>
@@ -340,7 +396,15 @@ export default function Admin() {
 
           {activeTab === 'stats' && (
             <section className="space-y-8 animate-in fade-in slide-in-from-bottom-4">
-              <h3 className="text-3xl font-bold">Statistiques</h3>
+              <div className="flex items-center justify-between">
+                <h3 className="text-3xl font-bold">Statistiques</h3>
+                <button 
+                  onClick={exportCSV} 
+                  className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl font-medium transition-colors border border-white/5"
+                >
+                  Exporter (CSV)
+                </button>
+              </div>
               
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
                 <div className="bg-white/5 border border-white/5 p-6 rounded-3xl">
